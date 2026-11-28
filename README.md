@@ -31,11 +31,11 @@
 
 ## Как установить
 
-Скачайте **OZKMulti-0.1.9-OBS33-Windows-x64** на странице [последней успешной сборки](https://github.com/DIMI0007/ozk-multi/actions/workflows/build-windows.yml). Эта версия собрана для OBS Studio 33 и пока требует проверки в OBS.
+Скачайте **OZKMulti-0.1.9-OBS33-Windows-x64** из [последней успешной сборки](https://github.com/DIMI0007/ozk-multi/actions/workflows/build-windows.yml). Сборка предназначена для OBS Studio 33 и Windows x64.
 
 1. Закройте OBS.
-2. Распакуйте архив и скопируйте папку `stream-multi` в `C:\ProgramData\obs-studio\plugins\`. Если папки `plugins` нет, создайте её.
-3. Запустите OBS и откройте панель **OZK Multi** через меню **Док-панели**. Дополнительные выводы настраиваются кнопкой с шестерёнкой.
+2. Распакуйте архив и скопируйте папку `stream-multi` в `C:\ProgramData\obs-studio\plugins\` для обычной/Steam OBS или в `plugins\` внутри самой Portable OBS. Если папки `plugins` нет, создайте её. При обновлении сохраните копию старой папки.
+3. Проверьте путь `plugins\stream-multi\stream-multi.dll`. Запустите OBS и откройте **Док-панели → OZK Multi**. Дополнительные выводы настраиваются кнопкой с шестерёнкой. [Подробная инструкция и диагностика](docs/INSTALL_RU.md).
 
 Если у вас уже есть Aitum Multistream, отключите его перед запуском OZK Multi, чтобы случайно не отправить два потока на один адрес. Исходные настройки Aitum при переносе не удаляются.
 
