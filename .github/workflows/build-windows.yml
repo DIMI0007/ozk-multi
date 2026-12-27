@@ -29,11 +29,14 @@ jobs:
           Copy-Item 'LICENSE','NOTICE.md','README.md' 'package/'
           New-Item -ItemType Directory -Path 'package/docs' -Force | Out-Null
           Copy-Item 'docs/images' 'package/docs/images' -Recurse
+          Copy-Item 'docs/INSTALL_RU.md' 'package/docs/'
+          Copy-Item 'docs/screenshots' 'package/docs/screenshots' -Recurse
+          Copy-Item 'README_UPSTREAM.md' 'package/'
           $file = Get-Item "$destination/stream-multi.dll"
           if ($file.Length -lt 100KB) { throw 'Plugin DLL is unexpectedly small' }
           Get-FileHash $file.FullName -Algorithm SHA256 | Format-List
       - uses: actions/upload-artifact@v4
         with:
-          name: OZKMulti-0.1.9-OBS33-Windows-x64
+          name: OZKMulti-0.1.10-OBS33-Windows-x64
           path: package/
           if-no-files-found: error

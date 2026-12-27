@@ -1,6 +1,6 @@
 # Установка OZK Multi в OBS Studio 33 (Windows x64)
 
-1. Скачайте **OZKMulti-0.1.9-OBS33-Windows-x64** из [последней успешной сборки](https://github.com/DIMI0007/ozk-multi/actions/workflows/build-windows.yml) и распакуйте архив.
+1. Скачайте **OZKMulti-0.1.10-OBS33-Windows-x64** из [последней успешной сборки](https://github.com/DIMI0007/ozk-multi/actions/workflows/build-windows.yml) и распакуйте архив.
 2. Полностью закройте OBS. При обновлении сохраните копию прежней папки `stream-multi`.
 3. Скопируйте **саму папку** `stream-multi` из архива:
    - Обычная OBS или OBS из Steam: в `C:\ProgramData\obs-studio\plugins\` (откройте через Win+R).

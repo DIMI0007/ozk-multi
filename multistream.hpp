@@ -11,6 +11,8 @@
 #include <QString>
 #include <QTimer>
 #include <QVBoxLayout>
+#include <memory>
+#include <vector>
 
 class OBSBasicSettings;
 
@@ -42,7 +44,13 @@ private:
 	video_t *mainVideo = nullptr;
 	std::vector<video_t *> oldVideo;
 
-	std::vector<std::tuple<std::string, obs_output_t *, QPushButton *>> outputs;
+	// Only the dock thread accesses the session list and buttons.
+	struct OutputSession;
+	enum class OutputEvent { Started, Reconnecting, Reconnected, Stopped };
+	std::vector<std::unique_ptr<OutputSession>> outputs;
+	quint64 nextSessionId = 0;
+	void StopAllOutputs();
+	void HandleOutputEvent(quint64 id, OutputEvent event, int code, const QString &error);
 	obs_data_array_t *vertical_outputs = nullptr;
 	bool exiting = false;
 	bool finished_loading = false;
